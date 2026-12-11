@@ -77,15 +77,15 @@ npm start
 
 ## Публичная ссылка
 
-**Открыть сайт:** [https://03911958e7f8b3.app.lhr.life](https://03911958e7f8b3.app.lhr.life)
+**Открыть сайт:** [https://patrick-presently-demanding-constitutional.trycloudflare.com](https://patrick-presently-demanding-constitutional.trycloudflare.com)
 
-Ссылка обновлена и проверена 11 декабря 2026 года. Сайт опубликован через [localhost.run](https://localhost.run/docs/).
+Ссылка обновлена 11 декабря 2026 года. Проверены загрузка страницы в браузере и ответы API. Используется [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) с протоколом QUIC.
 
-Туннель временный: для доступа должны работать компьютер, сервер приложения и SSH-процесс. Бесплатный адрес может периодически меняться; после перезапуска туннеля используйте адрес из его вывода и обновите ссылку в этом README.
+Для доступа должны работать компьютер, сервер приложения и процесс `cloudflared`. Это временный туннель: после его остановки ссылка перестанет работать, а при новом запуске будет выдан другой адрес. После перезапуска обновите ссылку в этом README.
 
-## Запуск туннеля localhost.run
+## Запуск Cloudflare Tunnel
 
-Требуются Node.js, npm и OpenSSH (команда `ssh`). Установите зависимости в папке проекта:
+Требуются Node.js, npm и [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/). Установите зависимости в папке проекта:
 
 ```bash
 npm install
@@ -109,10 +109,10 @@ PORT=3008 npm start
 Во втором терминале откройте туннель (одинаковая команда для PowerShell и Bash):
 
 ```bash
-ssh -T -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:3008 nokey@localhost.run
+cloudflared tunnel --url http://127.0.0.1:3008 --protocol quic --edge-ip-version 4 --no-autoupdate
 ```
 
-Откройте HTTPS-адрес, который появится в выводе SSH. Оставьте оба процесса запущенными; для остановки нажмите `Ctrl+C` в каждом терминале. Лабораторные №7 и №8 используют разные порты (`3007` и `3008`), поэтому их можно запускать одновременно.
+Дождитесь сообщения `Registered tunnel connection` и откройте HTTPS-адрес из вывода `cloudflared`. Само появление адреса ещё не означает, что туннель подключился. Оставьте оба процесса запущенными; для остановки нажмите `Ctrl+C` в каждом терминале. Лабораторные №7 и №8 используют разные порты (`3007` и `3008`), поэтому их можно запускать одновременно.
 
 ## Тесты
 
