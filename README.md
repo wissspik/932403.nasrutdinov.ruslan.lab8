@@ -77,25 +77,42 @@ npm start
 
 ## Публичная ссылка
 
-**Рабочий Cloudflare Quick Tunnel:** [https://bowl-western-elvis-fuji.trycloudflare.com](https://bowl-western-elvis-fuji.trycloudflare.com)
+**Открыть сайт:** [https://03911958e7f8b3.app.lhr.life](https://03911958e7f8b3.app.lhr.life)
 
-Ссылка доступна, пока запущены сервер и процесс `cloudflared`. Quick Tunnel временный; после остановки процесса ссылка перестанет работать.
+Ссылка обновлена и проверена 11 декабря 2026 года. Сайт опубликован через [localhost.run](https://localhost.run/docs/).
 
-## Запуск Cloudflare Tunnel
+Туннель временный: для доступа должны работать компьютер, сервер приложения и SSH-процесс. Бесплатный адрес может периодически меняться; после перезапуска туннеля используйте адрес из его вывода и обновите ссылку в этом README.
 
-Установите `cloudflared`, затем из папки проекта выполните:
+## Запуск туннеля localhost.run
 
-```powershell
-npm run tunnel
-```
-
-Либо в Git Bash:
+Требуются Node.js, npm и OpenSSH (команда `ssh`). Установите зависимости в папке проекта:
 
 ```bash
-bash scripts/start-cloudflare-tunnel.sh
+npm install
 ```
 
-Приложение будет запущено на порту `3008`. Новый публичный адрес появится в выводе `cloudflared`; он действует, пока запущены приложение и туннель, и меняется при следующем запуске.
+В первом терминале запустите приложение на порту `3008`.
+
+PowerShell:
+
+```powershell
+$env:PORT = "3008"
+npm start
+```
+
+Bash (Linux, macOS или Git Bash):
+
+```bash
+PORT=3008 npm start
+```
+
+Во втором терминале откройте туннель (одинаковая команда для PowerShell и Bash):
+
+```bash
+ssh -T -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R 80:127.0.0.1:3008 nokey@localhost.run
+```
+
+Откройте HTTPS-адрес, который появится в выводе SSH. Оставьте оба процесса запущенными; для остановки нажмите `Ctrl+C` в каждом терминале. Лабораторные №7 и №8 используют разные порты (`3007` и `3008`), поэтому их можно запускать одновременно.
 
 ## Тесты
 
